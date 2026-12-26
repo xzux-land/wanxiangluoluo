@@ -1,0 +1,189 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>万象洛洛 · 开发表</title><style>
+body{max-width:1300px;background:#faf7f1;color:#35302b;margin:0 auto;padding:4vw;font:15px/1.7 system-ui}h1,h2{font-family:Georgia,Songti SC,serif}small{letter-spacing:.15em;color:#975d33}section{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0 14px}input,select{font:inherit;border:1px solid #ddd4c4;border-radius:6px;padding:7px 12px;background:white}strong{margin-left:auto}div{overflow:auto;max-height:68vh;border-radius:10px}table{border-collapse:collapse;background:white;width:100%;min-width:920px;font-size:14px}td,th{text-align:left;padding:13px 16px;border-bottom:1px solid #e8e0d7}th{position:sticky;top:0;background:#40382f;color:white}td:nth-child(1),td:nth-child(2),td:last-child{white-space:nowrap;font-weight:600}td:nth-child(3){width:28%;overflow-wrap:anywhere}td:first-child{color:#a66b43}td:last-child{color:#526b50}tr:hover{background:#fff8ed}li{margin-bottom:9px}@media print{section{display:none}div{overflow:visible;max-height:none}table{min-width:0;font-size:10px}td,th{padding:5px}tr{break-inside:avoid}}
+</style><small>PIXRORO / DEVELOPMENT</small><h1>万象洛洛 · 官网与微信小程序开发表</h1>
+<p>基于 main 的 6601960。以下 23 项区分已交付功能和需要外部条件的部分。运行命令、字段与权限见同目录 operations.md。</p>
+<section><select aria-label="优先级"><option value="">全部优先级</option><option>P0</option><option>P1</option><option>P2</option></select><input type="search" placeholder="查找模块、接口或进度"><strong></strong></section><div><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>模块</th>
+<th>接口或工作项</th>
+<th>开发内容与验收条件</th>
+<th>进度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0</td>
+<td>微信配置</td>
+<td>网站应用和小程序</td>
+<td>同一开放平台账号绑定两端，核对回调域名、HTTPS、合法请求域名和两套密钥。在预发布环境用同一微信扫码并登录小程序</td>
+<td>待微信配置</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>网站登录</td>
+<td>POST /api/auth/start?from=/my</td>
+<td>校验来源，白名单内返回原页面。跳转微信二维码页，state 有效 5 分钟</td>
+<td>待微信联调</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>登录注册</td>
+<td>GET /api/auth/callback</td>
+<td>code、state 换取身份。首次创建用户，再次复用。取消、超时、重放均不能创建会话</td>
+<td>待微信联调</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>小程序登录</td>
+<td>POST /api/auth/mini</td>
+<td>小程序调用 wx.login，将 code 放在 JSON 请求体。后端返回 uid、token、expiresIn、created。小程序端需接入并在过期后重新登录</td>
+<td>待微信客户端</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>会话</td>
+<td>GET /api/auth/session</td>
+<td>官网自动带 Cookie，小程序用 Authorization Bearer token。响应 uid 为空表示未登录。会话有效 7 天</td>
+<td>已验证</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>退出</td>
+<td>POST /api/auth/logout</td>
+<td>撤销本端当前会话，另一端继续可用。退出后再调用 session 应得到空 uid</td>
+<td>已验证</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>身份归一</td>
+<td>users、identities、unions</td>
+<td>同平台 UnionID 一致时返回同一 uid，缺失时按 AppID 与 OpenID 识别。冲突回滚，禁止通过昵称合并</td>
+<td>已验证</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>补绑与冲突</td>
+<td>POST /api/account/link-tickets、POST /api/account/link-confirmations</td>
+<td>UnionID 缺失时由已登录官网生成一次性短期凭据，小程序授权确认。双方身份冲突需人工审核，保留迁移记录，订单与权益单独核验</td>
+<td>已实现，待微信联调</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>部署与运维</td>
+<td>数据库、反向代理、日志</td>
+<td>单机挂持久卷，扩容前迁移共享数据库。限制登录频次，清理过期会话，脱敏 code、密钥和令牌，验证备份恢复与故障告警</td>
+<td>单机已实现，待部署</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>账号管理</td>
+<td>DELETE /api/me、隐私说明</td>
+<td>上线前确认授权说明、数据留存周期、撤销授权与注销流程。注销后撤销两端会话</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>展区与作品</td>
+<td>GET /api/exhibitions、GET /api/works、GET /api/works/{id}</td>
+<td>替换 hall、gallery 静态作品，按展区、类型、游标查询，统一作品 ID、作者、缩略图、可见状态</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>商品与选物</td>
+<td>GET /api/products、GET /api/products/{id}</td>
+<td>替换 shop、living 的搜索、分类及详情。统一 SKU、规格、库存、分为单位的价格与上下架状态</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>私人画廊</td>
+<td>GET /api/me/favorites、PUT 或 DELETE /api/me/favorites/{id}</td>
+<td>替换 pix-favs。重复收藏幂等，官网收藏后小程序刷新可见，取消后反向同步</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>相框选配</td>
+<td>GET /api/frame-options、GET 或 POST /api/me/configs、DELETE /api/me/configs/{id}</td>
+<td>替换 pix-config，保存边框、尺寸、方向、容量、主题、作品和套装。服务端校验组合与版本</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>游客迁移</td>
+<td>POST /api/me/imports</td>
+<td>登录后征得用户确认再导入本机收藏和方案。按请求 ID 去重，导入失败仍保留本地副本，不自动上传照片</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>预售意向</td>
+<td>POST /api/intents、GET /api/me/intents、DELETE /api/me/intents/{id}</td>
+<td>替换 pix-intent。记录方案快照，后端生成编号并重算价格，意向不能视为已支付订单</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>跨端导购</td>
+<td>POST /api/mini/handoffs</td>
+<td>官网提交商品或方案 ID，返回小程序码及过期时间。小程序用短期 scene 取回上下文，核验私有方案归属，失效可刷新</td>
+<td>凭据已实现，待微信码</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>小程序交易</td>
+<td>POST /api/orders、微信通知（未开放）、GET /api/me/orders</td>
+<td>仅小程序发起购买，服务端核价、验签、幂等更新支付和退款状态。官网只查询本人订单</td>
+<td>订单已实现，待微信支付</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>会员与笔刷</td>
+<td>GET /api/me/entitlements、POST /api/downloads</td>
+<td>购买后发放展览会员或笔刷权限，按有效期和退款状态授权下载，下载地址短时有效</td>
+<td>已实现，待授权资源包</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>私人照片</td>
+<td>POST /api/uploads、DELETE /api/uploads/{id}</td>
+<td>画廊默认本机预览。账号中心可主动上传、读取与删除，限制图片类型、像素和数量</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>电子相框</td>
+<td>POST /api/devices/bind、PUT /api/devices/{id}/playlist</td>
+<td>对接供应商，绑定设备并下发授权作品，记录同步结果与解绑，离线可重试</td>
+<td>自有协议已实现，待真机</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>万象艺境与客服</td>
+<td>POST /api/briefs、POST /api/support</td>
+<td>替换复制需求和演示客服，记录服务类型、面积、需求与联系方式，返回受理编号</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>驻馆艺术家</td>
+<td>POST /api/artist-applications、GET /api/artist/settlements</td>
+<td>申请、作品审核、存证与对账分角色授权。分润规则确认后按版本结算，艺术家仅查本人记录</td>
+<td>已实现，待合同与外部存证</td>
+</tr>
+</tbody></table></div>
+<h2>联调约定</h2>
+<ul>
+<li>业务数据统一关联内部 uid。客户端传来的 uid、OpenID、UnionID 和报价不能作为授权或结算依据。私有接口从服务端会话取用户，按资源归属检查读写权限。</li>
+<li>官网与小程序共享业务库，各自保留会话。两端先测试不同 OpenID、相同 UnionID，再测试缺失、冲突、跨账号访问、过期和重复请求。没有共同标识时暂不互通，已产生的两份数据需通过补绑流程处理。</li>
+<li>账号数据已存入 SQLite，游客历史单独保留。真实互通验收以官网添加收藏、小程序查看并删除、官网刷新消失为准。</li>
+<li>未登录的 session 查询返回 200 和空 uid。后续私有接口建议未登录返回 401，无权访问返回 403，冲突返回 409，限流返回 429。写入类接口支持请求去重。</li>
+<li>上线前用两套真实应用凭据验证授权取消、回调域名、账号一致性和交易闭环。当前项目未包含小程序客户端、真实支付或线上运维配置。</li>
+</ul>
+<script>
+const rows=[...document.querySelectorAll('tbody tr')], q=document.querySelector('input'), level=document.querySelector('select')
+function filter(){let n=0;for(const r of rows){r.hidden=!r.cells[0].textContent.includes(level.value)||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!r.hidden)n++}document.querySelector('strong').textContent=n+' / '+rows.length+' 项'}
+q.oninput=level.onchange=filter;filter()
+</script></html>

@@ -1,0 +1,202 @@
+.hub {
+  max-width: 1160px;
+  padding: 54px 4vw 90px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 5vw;
+  min-height: 70vh;
+  overflow-wrap: anywhere;
+}
+.hub h1 {
+  font-size: 30px;
+  margin: 12px 0 30px;
+}
+.hub h2 {
+  font-size: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.hub aside button {
+  display: block;
+  width: 100%;
+  padding: 12px 18px;
+  text-align: left;
+  border-radius: 5px;
+  font-size: 15px;
+}
+.hub aside button[aria-pressed='true'] {
+  background: #443c33;
+  color: white;
+}
+.hub fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.hub a,
+.center-entry,
+.account-link a,
+footer a {
+  text-decoration: none;
+}
+.hub h3 {
+  font:
+    22px Georgia,
+    'Songti SC',
+    serif;
+  margin: 32px 0 16px;
+}
+.hub p,
+.hub small {
+  color: #736659;
+  line-height: 1.8;
+  margin: 12px 0;
+  font-size: 14px;
+  white-space: pre-line;
+}
+.hub small {
+  display: block;
+  font-size: 12px;
+}
+.hub article,
+.hub form,
+.hub-welcome,
+.hub .blank {
+  background: var(--paper);
+  border: 1px solid #e8dece;
+  border-radius: 10px;
+  padding: 24px;
+  margin: 20px 0;
+}
+.hub-welcome {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 65px 20px;
+}
+.hub form {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.hub label {
+  width: 100%;
+  font-size: 14px;
+}
+.hub input:not([type='checkbox']),
+.hub textarea,
+.hub select {
+  display: block;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 5px;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.hub em,
+.hub article > button {
+  color: #98613e;
+  font-size: 14px;
+  font-style: normal;
+}
+.hub em {
+  float: right;
+}
+.hub blockquote,
+.hub [role='status'] {
+  margin: 12px 0;
+  background: #ece3d5;
+  padding: 12px 18px;
+  border-radius: 6px;
+}
+.hub-banner {
+  background: linear-gradient(120deg, #f0e4d1, #e6ceae);
+  border-radius: 10px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.hub-banner > div {
+  padding: 28px;
+}
+.hub-banner h3 {
+  margin: 10px 0 24px;
+}
+.hub-banner img {
+  width: 38%;
+  align-self: end;
+}
+.hub-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(174px, 1fr));
+  gap: 15px;
+}
+.hub-images article {
+  padding: 9px;
+  margin: 0;
+}
+.hub-images img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .hub {
+    display: block;
+    padding-top: 24px;
+  }
+  .hub aside div {
+    display: flex;
+    overflow: auto;
+    margin-bottom: 26px;
+  }
+  .hub aside button {
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+  .hub-banner > div {
+    padding: 16px;
+  }
+  .hub-banner h3 {
+    font-size: 17px;
+  }
+  .hub h1 {
+    margin-bottom: 18px;
+  }
+  .hub article,
+  .hub form {
+    padding: 16px;
+  }
+  .hub h2 {
+    font-size: 24px;
+  }
+}
+.hub form .hub-images {
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .hub aside div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .hub aside button {
+    font-size: 13px;
+    text-align: center;
+    padding: 9px 0;
+    background: #eee7dc;
+  }
+  .hub aside button[aria-pressed='true'] {
+    background: #443c33;
+  }
+  .hub form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
