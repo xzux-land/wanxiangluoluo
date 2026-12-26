@@ -1,4 +1,4 @@
-export default {
+export default { devIndicators:false,
   async redirects() {
     return [
       {source:'/market',destination:'/shop',permanent:false},

@@ -6,12 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node tests/check.mjs"
+    "test": "node tests/check.mjs && node tests/auth.mjs && node tests/business.mjs",
+    "ops": "node --env-file-if-exists=.env.local scripts/ops.mjs",
+    "preview": "WECHAT_PREVIEW=1 AUTH_DB=.data/review.sqlite SITE_ORIGIN=http://127.0.0.1:3217 next dev -H 127.0.0.1 -p 3217"
   },
   "dependencies": {
+    "html-react-parser": "^5.2.0",
     "next": "^15.5.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "html-react-parser": "^5.2.0"
-  }
+    "sharp": "^0.35.6"
+  },
+  "type": "module"
 }
