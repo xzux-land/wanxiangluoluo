@@ -1,3 +1,4 @@
+import { sessionCookie } from '../../../lib/operator.mjs'
 import sharp from 'sharp'
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
@@ -40,7 +41,7 @@ async function handler(req, { params }) {
     const channel = bearer ? 'mini' : preview ? 'demo' : 'web'
     const session = bearer
       ? bearer.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
-      : req.cookies.get((origin.startsWith('https://') ? '__Host-' : '') + 'pix_session')?.value
+      : req.cookies.get(sessionCookie(origin.startsWith('https://')))?.value
     const device = path === 'devices/sync' ? req.headers.get('x-device-token') : null
     if (method !== 'GET' && !bearer && !device) check(req.headers.get('origin') === origin, 403)
     db ??= connect()
@@ -50,7 +51,8 @@ async function handler(req, { params }) {
       check(uid || device, 401, '请先登录')
       db.limit('write:' + (uid || 'device'), 120)
     }
-    const admin = !!uid && channel !== 'demo' && (process.env.ADMIN_UIDS || '').split(',').includes(uid)
+    const admin =
+      !!uid && channel === 'web' && (process.env.ADMIN_UIDS || '').split(',').some((id) => id.trim() === uid)
     let body = {},
       media
     if (path === 'uploads' && method === 'POST') {
@@ -99,9 +101,11 @@ async function handler(req, { params }) {
         headers: { ...headers, 'Content-Type': 'image/webp', 'Cross-Origin-Resource-Policy': 'same-origin' },
       })
     if (result.download) {
-      const file = await readFile(
-        join(process.env.PRIVATE_FILES || '.data/files', result.download + '.zip'),
-      ).catch(() => null)
+      const file =
+        result.packageBytes ||
+        (await readFile(join(process.env.PRIVATE_FILES || '.data/files', result.download + '.zip')).catch(
+          () => null,
+        ))
       check(file, 404, '资源文件尚未上架')
       return new Response(file, {
         headers: {

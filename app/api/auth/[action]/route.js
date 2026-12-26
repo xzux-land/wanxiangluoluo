@@ -1,3 +1,4 @@
+import { sessionCookie, canPublish } from '../../../../lib/operator.mjs'
 import { NextResponse } from 'next/server.js'
 import { randomUUID } from 'node:crypto'
 import { connect } from '../../../../lib/business.mjs'
@@ -16,6 +17,7 @@ const pages = new Set([
   '/shop',
   '/atelier',
   '/center',
+  '/operations',
 ])
 const headers = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' }
 const json = (data, status = 200) => NextResponse.json(data, { status, headers })
@@ -63,7 +65,7 @@ async function handle(req, { params }) {
     env.NODE_ENV === 'development' &&
     env.WECHAT_PREVIEW === '1' &&
     /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
-  const cookie = (secure ? '__Host-' : '') + 'pix_session'
+  const cookie = sessionCookie(secure)
   const old = req.cookies.get(cookie)?.value || ''
   const options = { secure, httpOnly: true, sameSite: 'lax', path: '/' }
   const channel = preview ? 'demo' : 'web'
@@ -92,7 +94,11 @@ async function handle(req, { params }) {
     const bearer = req.headers.get('authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
     if (get && action === 'session') {
       const uid = bearer ? auth().read(bearer, 'mini') : old && auth().read(old, channel)
-      return json({ uid: uid || null, mode: web ? 'wechat' : preview ? 'demo' : 'disabled' })
+      return json({
+        uid: uid || null,
+        publisher: canPublish(uid, bearer ? 'mini' : channel, database?.sql),
+        mode: web ? 'wechat' : preview ? 'demo' : 'disabled',
+      })
     }
     if (!get && action === 'mini') {
       if (!(env.WECHAT_MINI_ID && env.WECHAT_MINI_SECRET && env.WECHAT_PLATFORM && secure))

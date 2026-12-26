@@ -1,4 +1,5 @@
 'use client'
+import Publications from './Publications'
 import Resident from './Resident'
 import Account from './Account'
 import { createContext, useState, useContext, useEffect, useReducer } from 'react'
@@ -86,7 +87,9 @@ export function Room({ id }) {
   const { store } = useContext(Context)
   return (
     <main id="app">
-      {parse(store.view(id))}
+      {parse(store.view(id), {
+        replace: (node) => (node.attribs?.['data-publications'] ? <Publications kind={id} /> : undefined),
+      })}
       {id === 'gallery' && <Resident />}
     </main>
   )

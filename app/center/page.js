@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { api } from '../../lib/client.mjs'
+import { choices } from '../../lib/choices.mjs'
 import { products, arts, membership } from '../../lib/catalog.mjs'
 import './center.css'
 const names = {
@@ -12,6 +13,7 @@ const names = {
   artist: '艺术家中心',
   settings: '账号设置',
   admin: '运营工作台',
+  editors: '运营权限',
   stock: '库存管理',
 }
 const labels = {
@@ -69,6 +71,7 @@ export default function Center() {
     if (d.admin) {
       d.queue = await api('admin/queue')
       d.stock = await api('admin/stock')
+      d.editors = await api('admin/editors')
     }
     set({ ...d, ...g, ...session })
   }
@@ -141,7 +144,7 @@ export default function Center() {
         <h1>我的万象洛洛</h1>
         <div>
           {Object.entries(names)
-            .filter(([k]) => !['admin', 'stock'].includes(k) || data.admin)
+            .filter(([k]) => !['admin', 'stock', 'editors'].includes(k) || data.admin)
             .map(([k, v]) => (
               <button
                 key={k}
@@ -156,6 +159,11 @@ export default function Center() {
               </button>
             ))}
         </div>
+        {data.publisher && (
+          <a className="center-entry" href="/operations">
+            内容管理 →
+          </a>
+        )}
       </aside>
       <section>
         <h2>{names[tab]}</h2>
@@ -346,7 +354,14 @@ export default function Center() {
                       </label>
                       <label>
                         类别
-                        <input name="type" required maxLength={120} />
+                        <select name="type" required defaultValue="">
+                          <option value="" disabled>
+                            请选择作品分类
+                          </option>
+                          {choices.gallery.type.map((t) => (
+                            <option key={t}>{t}</option>
+                          ))}
+                        </select>
                       </label>
                       <label>
                         创作说明
@@ -408,10 +423,76 @@ export default function Center() {
               </Rows>
             </>
           )}
+          {tab === 'editors' && data.admin && (
+            <>
+              <p>
+                请通过公司内部渠道核实员工身份和网站账号编号。此授权仅允许管理内容，不含订单、财务和库存。服务器预设权限由部署人员管理。
+              </p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const f = e.currentTarget
+                  const body = Object.fromEntries(new FormData(f))
+                  const id = body.account.trim()
+                  if (!confirm('确认授权 ' + body.label + ' 管理并发布内容？\n' + id)) return
+                  run(async () => {
+                    await api('admin/editors/' + encodeURIComponent(id), 'PUT', { label: body.label })
+                    f.reset()
+                    return '已开通内容权限'
+                  })
+                }}
+              >
+                <label>
+                  员工备注
+                  <input name="label" required maxLength={50} placeholder="运营同事的姓名或工号" />
+                </label>
+                <label>
+                  完整网站账号编号
+                  <input name="account" required placeholder="从账号设置复制，不填微信号或手机号" />
+                </label>
+                <button className="primary">授予内容权限</button>
+              </form>
+              <h3>后台授权的运营人员</h3>
+              <Rows items={data.editors}>
+                {(x) => (
+                  <>
+                    <strong>{x.label}</strong>
+                    <small>
+                      {x.uid} · {date(x.created)}
+                    </small>
+                    <button
+                      onClick={() => {
+                        if (confirm('撤销 ' + x.label + ' 的内容权限？'))
+                          run(async () => {
+                            await api('admin/editors/' + x.uid, 'DELETE')
+                            return '已撤销后台授权'
+                          })
+                      }}
+                    >
+                      撤销权限
+                    </button>
+                  </>
+                )}
+              </Rows>
+            </>
+          )}
           {tab === 'settings' && (
             <>
               <h3>账号和隐私</h3>
               <p>账号编号 · {data.uid}</p>
+              <button
+                className="outline"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(data.uid)
+                    say('账号编号已复制')
+                  } catch {
+                    say('请手动复制上方完整账号编号')
+                  }
+                }}
+              >
+                复制账号编号
+              </button>
               <p>
                 微信身份标识用于识别账号。收藏、搭配、照片和咨询记录保存在服务端，供账号本人使用。授权运营人员可处理申请、咨询与结算。退出登录不会清除游客数据。
               </p>

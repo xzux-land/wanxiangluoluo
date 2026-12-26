@@ -128,8 +128,12 @@ export default function Account({ store }) {
                 <p>
                   {demo ? '本地体验账号' : '微信已授权'} · ID {session.uid.slice(0, 8)}
                 </p>
-                <button className="dark" data-page="my" onClick={() => dialog.current.close()}>
-                  进入我的画廊
+                <button
+                  className="dark"
+                  data-page={path === '/operations' ? undefined : 'my'}
+                  onClick={() => dialog.current.close()}
+                >
+                  {path === '/operations' ? '继续访问后台' : '进入我的画廊'}
                 </button>
                 <a className="center-entry" href="/center">
                   账号中心 · 订单与服务
