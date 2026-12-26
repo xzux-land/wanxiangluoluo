@@ -6,16 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node tests/check.mjs && node tests/auth.mjs && node tests/business.mjs",
+    "test": "node tests/check.mjs && node tests/auth.mjs && node tests/business.mjs && node tests/content.mjs && node tests/operations.mjs",
     "ops": "node --env-file-if-exists=.env.local scripts/ops.mjs",
-    "preview": "WECHAT_PREVIEW=1 AUTH_DB=.data/review.sqlite SITE_ORIGIN=http://127.0.0.1:3217 next dev -H 127.0.0.1 -p 3217"
+    "preview": "WECHAT_PREVIEW=1 AUTH_DB=.data/review.sqlite SITE_ORIGIN=http://127.0.0.1:3217 next dev -H 127.0.0.1 -p 3217",
+    "preview:ops": "WECHAT_PREVIEW=1 OPS_PREVIEW=1 AUTH_DB=.data/operations-preview.sqlite SITE_ORIGIN=http://127.0.0.1:3220 next dev -H 127.0.0.1 -p 3220"
   },
   "dependencies": {
     "html-react-parser": "^5.2.0",
     "next": "^15.5.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
   },
   "type": "module"
 }
