@@ -1,0 +1,25 @@
+.space-grid,.scene-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.space-link,.scene-strip button {border:0;background:none;padding:0;color:var(--ink)}
+.space-link strong {display:flex;justify-content:space-between;padding:12px 2px;font-size:17px}
+.space-link strong span {color:var(--brown)}
+.interior,.roompreview.interior {display:block;aspect-ratio:3/2;background-image:url('/assets/interiors.png');background-size:200% 200%;background-repeat:no-repeat}
+.space-link .interior,.scene-strip .interior {border-radius:10px;transition:filter .2s}
+.space-link:hover .interior,.scene-strip button:hover .interior {filter:brightness(1.06)}
+.frame-lab .preview,.frame-lab .panel {border-radius:15px;background:var(--paper)}
+.roompreview.interior {height:auto;padding:0;container-type:inline-size}
+.roompreview.interior:before {display:none}
+.interior .displayframe {position:absolute;left:50%;transform:translateX(-50%);bottom:24%;padding:1.45cqw;max-width:none;max-height:none;box-shadow:0 3px 3px #29180377,1cqw 1.3cqw 2cqw #39210d44,inset 0 0 0 1px #fff5}
+.interior.bedroom .displayframe,.interior.dining .displayframe {bottom:18%}
+.interior .artwork {min-height:0}
+.scene-strip {padding:4px 18px 16px;gap:12px}
+.scene-strip button {font-size:14px}
+.scene-strip .interior {margin-bottom:7px}
+.scene-strip [aria-pressed=true] {color:#864825;font-weight:600}
+.scene-strip [aria-pressed=true] .interior {outline:2px solid var(--brown);outline-offset:2px}
+.annual {border-top:1px solid var(--line);padding:16px 18px;font-size:14px}
+.annual summary {cursor:pointer;font-weight:600}
+.annual p {line-height:1.8;margin:12px 0}
+.frame-lab .v2-price span {display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.frame-lab .v2-price strong {border-top:1px solid var(--line);padding-top:10px}
+@media(min-width:961px) and (min-height:750px){.frame-lab .preview {position:sticky;top:96px}}
+@media(max-width:760px){.space-grid {grid-template-columns:1fr 1fr;gap:10px}.scene-strip {gap:9px;padding-inline:12px}.frame-lab .preview-info{flex-wrap:wrap;padding:12px;gap:4px}}

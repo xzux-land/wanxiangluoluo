@@ -24,3 +24,12 @@ const frame=test.view('frame')
 click({config:'finish',value:'oak'})
 assert.notEqual(frame,test.view('frame'))
 console.log('Navigation, search, filter and frame controls passed')
+
+for (const scene of ['living','studio','bedroom','dining']) {
+  await click({scene})
+  assert.equal(urls.at(-1),'/frame')
+  const view=test.view('frame')
+  assert.ok(view.includes('data-value="'+scene+'" aria-pressed="true"'))
+  assert.ok(view.includes('data-config="finish" data-value="oak"'))
+  assert.ok(view.includes('合计 ¥587 起'))
+}

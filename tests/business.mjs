@@ -88,5 +88,11 @@ run('DELETE', 'me', { confirm: '注销账号' }, { uid: third.uid })
 assert.equal(auth.read(third.key, 'web'), undefined)
 limit('test', 1)
 fails(() => limit('test', 1), 429)
+assert.deepEqual(get('frame-options').options.room,['living','studio','bedroom','dining'])
+for(const [pack,total] of Object.entries({25:568,50:587,100:657,200:787})){
+  const plan=post('intents',{...cfg,room:'dining',pack})
+  assert.equal(plan.room,'dining')
+  assert.equal(plan.price,total)
+}
 auth.close()
 console.log('Business flows, access controls, isolation, retries and refunds passed')
