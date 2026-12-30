@@ -1,3 +1,24 @@
+import { scenes } from '../lib/catalog.mjs'
+
+function Spaces() {
+  return (
+    <section className="section">
+      <div className="section-heading">
+        <div><span className="eyebrow">FRAME STUDIO</span><h2>选一个空间，试摆电子相框</h2></div>
+        <p>在四种光线和家居环境里，看看同一幅画的效果。</p>
+      </div>
+      <div className="space-grid">
+        {scenes.map(({id, name, position}) => (
+          <button key={id} data-scene={id} className="space-link">
+            <span className="interior" style={{backgroundPosition: position}} />
+            <strong>{name}<span aria-hidden="true">↗</span></strong>
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function Entrance(){
  return (
 <section className="hero entrance-hero" aria-label="PIXRORO 店铺入口">
@@ -167,7 +188,7 @@ function Highlights(){
 <div className="v2-body">
 <span className="eyebrow">A · 自主选配</span>
 <h3>我的私人展览馆</h3>
-<p>相框 ¥499起 · 25—200张素材包 · 预售筹备中</p>
+<p>相框 ¥499 起，搭配 25–200 张素材包，合计 ¥568 起。预售筹备中。</p>
 <button className="primary" data-page="frame">开始选配体验</button>
 </div>
 </article>
@@ -177,7 +198,7 @@ function Highlights(){
 <div className="v2-body">
 <span className="eyebrow">B · 驻馆艺术家</span>
 <h3>艺术家年度展览馆</h3>
-<p>首年 ¥899 · 年度浏览超过100张 · 每月更新10张</p>
+<p>首年 ¥899，赠 10.1 吋相框。每月更新 10 张，全年可浏览超过 100 张作品。筹备中。</p>
 <button className="outline" data-page="gallery">了解驻馆计划</button>
 </div>
 </article>
@@ -220,6 +241,7 @@ export default function HomePage(){
    <Welcome />
    <MobileNav />
    <Rooms />
+   <Spaces />
    <Highlights />
    <Concierge />
  </main>

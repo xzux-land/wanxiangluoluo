@@ -1,4 +1,5 @@
 import './globals.css'
+import './scenes.css'
 import Storefront from '../components/Storefront'
 export const metadata = {
  title:{default:'PIXRORO 万象洛洛 | 艺术生活概念店',template:'%s · PIXRORO 万象洛洛'},
